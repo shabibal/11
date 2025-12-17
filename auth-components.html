@@ -1,0 +1,442 @@
+<!-- Authentication Modal -->
+<div id="authModal" class="modal">
+    <div class="modal-content" style="max-width: 500px;">
+        <span class="close" onclick="closeAuthModal()">&times;</span>
+        
+        <div class="auth-container">
+            <h2 style="text-align: center; margin-bottom: 30px; color: #333;">
+                <i class="fas fa-sign-in-alt"></i> تسجيل الدخول / الاشتراك
+            </h2>
+            
+            <!-- Google Login Button -->
+            <button id="googleSignInBtn" class="google-signin-btn" onclick="handleGoogleSignIn()">
+                <svg width="20" height="20" viewBox="0 0 24 24" style="margin-right: 10px;">
+                    <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                    <path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                </svg>
+                تسجيل الدخول عبر Google
+            </button>
+            
+            <div class="divider" style="margin: 20px 0; text-align: center; color: #999;">
+                أو
+            </div>
+            
+            <!-- Manual Login Form -->
+            <form id="manualLoginForm" onsubmit="handleManualLogin(event)">
+                <div class="form-group">
+                    <label for="loginEmail">البريد الإلكتروني:</label>
+                    <input type="email" id="loginEmail" name="email" required placeholder="أدخل بريدك الإلكتروني">
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">كلمة المرور:</label>
+                    <input type="password" id="loginPassword" name="password" required placeholder="أدخل كلمة مرورك">
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="rememberMe" name="remember">
+                        تذكرني
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    تسجيل الدخول
+                </button>
+            </form>
+            
+            <p style="text-align: center; margin-top: 15px; color: #666;">
+                ليس لديك حساب؟ 
+                <a href="javascript:void(0);" onclick="switchToSignUp();" style="color: #4361ee; text-decoration: none; font-weight: bold;">
+                    إنشاء حساب جديد
+                </a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Sign Up Modal -->
+<div id="signUpModal" class="modal">
+    <div class="modal-content" style="max-width: 500px;">
+        <span class="close" onclick="closeSignUpModal()">&times;</span>
+        
+        <div class="auth-container">
+            <h2 style="text-align: center; margin-bottom: 30px; color: #333;">
+                <i class="fas fa-user-plus"></i> إنشاء حساب جديد
+            </h2>
+            
+            <!-- Google Sign Up Button -->
+            <button type="button" class="google-signin-btn" onclick="handleGoogleSignIn()">
+                <svg width="20" height="20" viewBox="0 0 24 24" style="margin-right: 10px;">
+                    <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                    <path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                </svg>
+                إنشاء حساب عبر Google
+            </button>
+            
+            <div class="divider" style="margin: 20px 0; text-align: center; color: #999;">
+                أو
+            </div>
+            
+            <!-- Manual Sign Up Form -->
+            <form id="manualSignUpForm" onsubmit="handleManualSignUp(event)">
+                <div class="form-group">
+                    <label for="signupName">الاسم الكامل:</label>
+                    <input type="text" id="signupName" name="name" required placeholder="أدخل اسمك الكامل">
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupEmail">البريد الإلكتروني:</label>
+                    <input type="email" id="signupEmail" name="email" required placeholder="أدخل بريدك الإلكتروني">
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupPassword">كلمة المرور:</label>
+                    <input type="password" id="signupPassword" name="password" required placeholder="أدخل كلمة مرور قوية">
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupConfirmPassword">تأكيد كلمة المرور:</label>
+                    <input type="password" id="signupConfirmPassword" name="confirmPassword" required placeholder="أعد إدخال كلمة المرور">
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="agreeTerms" required>
+                        أوافق على 
+                        <a href="#" style="color: #4361ee; text-decoration: none;">شروط الاستخدام</a> و
+                        <a href="#" style="color: #4361ee; text-decoration: none;">سياسة الخصوصية</a>
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    إنشاء الحساب
+                </button>
+            </form>
+            
+            <p style="text-align: center; margin-top: 15px; color: #666;">
+                لديك حساب بالفعل؟ 
+                <a href="javascript:void(0);" onclick="switchToLogin();" style="color: #4361ee; text-decoration: none; font-weight: bold;">
+                    تسجيل الدخول
+                </a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Product Add/Edit Modal -->
+<div id="productModal" class="modal">
+    <div class="modal-content" style="max-width: 600px;">
+        <span class="close" onclick="closeProductModal()">&times;</span>
+        
+        <h2 id="productModalTitle" style="margin-bottom: 20px;">
+            <i class="fas fa-plus-circle"></i> إضافة منتج جديد
+        </h2>
+        
+        <form id="productForm" onsubmit="handleProductSubmit(event)">
+            <div class="form-group">
+                <label for="productTitle">عنوان المنتج:</label>
+                <input type="text" id="productTitle" name="title" required placeholder="أدخل عنوان المنتج">
+            </div>
+            
+            <div class="form-group">
+                <label for="productDescription">وصف المنتج:</label>
+                <textarea id="productDescription" name="description" rows="4" required placeholder="أدخل وصف تفصيلي للمنتج"></textarea>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="productPrice">السعر (ريال):</label>
+                    <input type="number" id="productPrice" name="price" required min="0" step="0.01" placeholder="0.00">
+                </div>
+                
+                <div class="form-group">
+                    <label for="productCategory">الفئة:</label>
+                    <select id="productCategory" name="category" required>
+                        <option value="">اختر فئة</option>
+                        <option value="electronics">الإلكترونيات</option>
+                        <option value="clothing">الملابس</option>
+                        <option value="home">الأثاث والمنزل</option>
+                        <option value="books">الكتب</option>
+                        <option value="sports">الرياضة</option>
+                        <option value="other">أخرى</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="productImage">صورة المنتج:</label>
+                <input type="file" id="productImage" name="image" accept="image/*">
+                <small>أو أدخل رابط الصورة:</small>
+                <input type="url" id="productImageUrl" name="imageUrl" placeholder="https://...">
+            </div>
+            
+            <div id="imagePreview" style="margin-bottom: 15px;"></div>
+            
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="productFeatured" name="featured">
+                    منتج مميز (يظهر في الأعلى)
+                </label>
+            </div>
+            
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button type="submit" class="btn btn-primary" style="flex: 1;">
+                    <i class="fas fa-save"></i> حفظ المنتج
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="closeProductModal()" style="flex: 1;">
+                    إلغاء
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- User Profile Sidebar -->
+<div id="userProfileSidebar" class="user-profile-sidebar">
+    <div class="profile-header">
+        <img id="profileAvatar" src="" alt="avatar" class="profile-avatar">
+        <div>
+            <h3 id="profileName">اسم المستخدم</h3>
+            <p id="profileEmail">email@example.com</p>
+        </div>
+        <button onclick="closeUserProfile()" class="close-btn">&times;</button>
+    </div>
+    
+    <div class="profile-menu">
+        <a href="javascript:void(0);" onclick="showUserDashboard()">
+            <i class="fas fa-chart-line"></i> لوحة التحكم
+        </a>
+        <a href="javascript:void(0);" onclick="showMyProducts()">
+            <i class="fas fa-box"></i> منتجاتي
+        </a>
+        <a href="javascript:void(0);" onclick="openProductModal()">
+            <i class="fas fa-plus"></i> إضافة منتج جديد
+        </a>
+        <a href="javascript:void(0);" onclick="showSettings()">
+            <i class="fas fa-cog"></i> الإعدادات
+        </a>
+        <hr>
+        <a href="javascript:void(0);" onclick="handleLogout()" style="color: #c62828;">
+            <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+        </a>
+    </div>
+</div>
+
+<style>
+/* Auth Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    background-color: white;
+    margin: 10% auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.close {
+    color: #aaa;
+    float: left;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close:hover {
+    color: #000;
+}
+
+.auth-container {
+    padding: 20px 0;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #4361ee;
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.google-signin-btn {
+    width: 100%;
+    padding: 12px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    margin-bottom: 10px;
+}
+
+.google-signin-btn:hover {
+    background: #f8f9fa;
+    border-color: #4361ee;
+    color: #4361ee;
+}
+
+.divider {
+    color: #999;
+    font-size: 12px;
+}
+
+/* User Profile Sidebar */
+.user-profile-sidebar {
+    position: fixed;
+    right: -300px;
+    top: 0;
+    width: 300px;
+    height: 100vh;
+    background: white;
+    box-shadow: -2px 0 15px rgba(0, 0, 0, 0.2);
+    transition: right 0.3s ease;
+    z-index: 1500;
+    overflow-y: auto;
+}
+
+.user-profile-sidebar.active {
+    right: 0;
+}
+
+.profile-header {
+    padding: 20px;
+    background: linear-gradient(135deg, #4361ee, #7209b7);
+    color: white;
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.profile-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 3px solid white;
+}
+
+.profile-header h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.profile-header p {
+    margin: 5px 0 0 0;
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    margin-right: auto;
+}
+
+.profile-menu {
+    padding: 20px 0;
+}
+
+.profile-menu a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 20px;
+    color: #333;
+    text-decoration: none;
+    transition: all 0.3s;
+    border-right: 3px solid transparent;
+}
+
+.profile-menu a:hover {
+    background: #f8f9fa;
+    border-right-color: #4361ee;
+    padding-left: 25px;
+}
+
+.profile-menu hr {
+    margin: 10px 0;
+    border: none;
+    border-top: 1px solid #eee;
+}
+
+@media (max-width: 768px) {
+    .modal-content {
+        margin: 20% auto;
+        padding: 20px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .user-profile-sidebar {
+        width: 100%;
+        right: -100%;
+    }
+}
+</style>
